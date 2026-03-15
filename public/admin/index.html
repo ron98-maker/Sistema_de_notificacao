@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Notification System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="layout">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-logo">
+        <span class="dot"></span>
+        Admin Panel
+        <span style="font-size:0.72rem;color:var(--text-muted);font-weight:400;margin-left:4px;">/ Notification System</span>
+      </div>
+      <div class="header-meta">
+        <a href="/" style="font-size:0.78rem;color:var(--text-muted);text-decoration:none;padding:6px 12px;border:1px solid var(--border);border-radius:6px;">
+          ← Interface do Usuário
+        </a>
+        <span id="status-badge" class="status-badge disconnected">○ OFFLINE</span>
+      </div>
+    </header>
+
+    <!-- Main -->
+    <div class="main" style="grid-template-columns: 420px 1fr; overflow:hidden;">
+
+      <!-- Left: Form -->
+      <aside class="sidebar" style="overflow-y:auto;">
+        <div class="sidebar-header">
+          <div class="sidebar-title">Nova Notificação</div>
+        </div>
+
+        <!-- Admin Stats -->
+        <div class="stats" style="grid-template-columns: 1fr 1fr 1fr; padding:16px 20px;">
+          <div class="stat-card">
+            <div class="stat-value" id="stat-total">0</div>
+            <div class="stat-label">Total</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" style="color:var(--critical);" id="stat-critical">0</div>
+            <div class="stat-label">Críticas</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" style="color:var(--success);" id="stat-broadcast">0</div>
+            <div class="stat-label">Broadcast</div>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <div class="form-container" style="padding:20px;max-width:100%;">
+          <form id="notif-form">
+
+            <div class="form-group">
+              <label class="form-label" for="title">Título</label>
+              <input
+                type="text"
+                id="title"
+                class="form-input"
+                placeholder="Ex: Manutenção programada"
+                maxlength="100"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="message">Mensagem</label>
+              <textarea
+                id="message"
+                class="form-textarea"
+                placeholder="Descreva a notificação em detalhes..."
+                maxlength="500"
+                required
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Prioridade</label>
+              <div class="priority-row">
+                <div class="priority-opt">
+                  <input type="radio" name="priority" id="p-info" value="info" checked />
+                  <label for="p-info" class="info">
+                    <span class="priority-icon">ℹ️</span>
+                    Info
+                  </label>
+                </div>
+                <div class="priority-opt">
+                  <input type="radio" name="priority" id="p-alert" value="alert" />
+                  <label for="p-alert" class="alert">
+                    <span class="priority-icon">⚠️</span>
+                    Alerta
+                  </label>
+                </div>
+                <div class="priority-opt">
+                  <input type="radio" name="priority" id="p-critical" value="critical" />
+                  <label for="p-critical" class="critical">
+                    <span class="priority-icon">🚨</span>
+                    Crítico
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="target-user">
+                Destinatário
+                <span style="font-weight:400;text-transform:none;color:var(--text-muted);margin-left:6px;">(deixe vazio para broadcast)</span>
+              </label>
+              <input
+                type="text"
+                id="target-user"
+                class="form-input"
+                placeholder="user_abc123 (opcional)"
+                style="font-family: var(--font-mono);"
+              />
+              <div style="font-size:0.72rem;color:var(--text-muted);margin-top:6px;">
+                💡 O ID do usuário aparece na barra lateral da interface.
+              </div>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submit-btn">
+              Enviar Notificação
+            </button>
+
+            <div id="feedback" class="feedback"></div>
+
+          </form>
+        </div>
+      </aside>
+
+      <!-- Right: History -->
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">Histórico de Notificações</div>
+            <div class="panel-subtitle">Todas as notificações enviadas e quantas foram lidas</div>
+          </div>
+          <button onclick="fetchHistory()" style="padding:7px 16px;border:1px solid var(--border);border-radius:6px;background:transparent;color:var(--text-dim);font-size:0.78rem;cursor:pointer;">
+            ↻ Atualizar
+          </button>
+        </div>
+
+        <div class="history-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Prioridade</th>
+                <th>Título</th>
+                <th>Mensagem</th>
+                <th>Destino</th>
+                <th>Leituras</th>
+                <th>Enviado em</th>
+              </tr>
+            </thead>
+            <tbody id="history-tbody">
+              <tr>
+                <td colspan="6" style="text-align:center;color:var(--text-muted);padding:24px;">
+                  Carregando...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/admin/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notification System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="layout">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-logo">
+        <span class="dot"></span>
+        RealTime Notifications
+      </div>
+      <div class="header-meta">
+        <a href="/admin" style="font-size:0.78rem;color:var(--text-muted);text-decoration:none;padding:6px 12px;border:1px solid var(--border);border-radius:6px;">
+          Painel Admin →
+        </a>
+        <span id="status-badge" class="status-badge disconnected">○ OFFLINE</span>
+      </div>
+    </header>
+
+    <!-- Main -->
+    <div class="main">
+
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <div class="sidebar-title">Usuário Ativo</div>
+          <div class="user-info">
+            <div class="user-avatar" id="user-avatar">--</div>
+            <div>
+              <div class="user-name" id="user-name">Carregando...</div>
+              <div class="user-id" id="user-id">—</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats">
+          <div class="stat-card">
+            <div class="stat-value" id="total-count">0</div>
+            <div class="stat-label">Total</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value unread" id="unread-count">0</div>
+            <div class="stat-label">Não lidas</div>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">Todas</button>
+          <button class="filter-btn" data-filter="unread">Não lidas</button>
+          <button class="filter-btn" data-filter="critical">🚨</button>
+        </div>
+
+        <!-- Notifications -->
+        <div class="notifications-list" id="notifications-list">
+          <div class="empty-state">
+            <div class="icon">🔔</div>
+            <div>Aguardando notificações...</div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Panel -->
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">Central de Notificações</div>
+            <div class="panel-subtitle">Receba alertas em tempo real sem precisar recarregar a página</div>
+          </div>
+          <button class="mark-all-btn" id="mark-all-btn">Marcar todas como lidas</button>
+        </div>
+
+        <!-- Placeholder content -->
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px;gap:20px;text-align:center;">
+          <div style="width:80px;height:80px;border-radius:20px;background:var(--surface-2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:2rem;">
+            🔔
+          </div>
+          <div>
+            <div style="font-size:1.1rem;font-weight:700;margin-bottom:8px;">Sistema conectado</div>
+            <div style="font-size:0.85rem;color:var(--text-muted);max-width:360px;line-height:1.6;">
+              Você receberá notificações em tempo real assim que forem enviadas pelo painel admin.
+              Notificações críticas emitirão um alerta sonoro.
+            </div>
+          </div>
+          <div style="display:flex;gap:24px;margin-top:16px;">
+            <div style="text-align:center;">
+              <div style="font-size:1.5rem;font-weight:700;font-family:var(--font-mono);color:var(--info);">ℹ️</div>
+              <div style="font-size:0.72rem;color:var(--text-muted);margin-top:4px;">Info</div>
+            </div>
+            <div style="text-align:center;">
+              <div style="font-size:1.5rem;font-weight:700;font-family:var(--font-mono);color:var(--alert);">⚠️</div>
+              <div style="font-size:0.72rem;color:var(--text-muted);margin-top:4px;">Alerta</div>
+            </div>
+            <div style="text-align:center;">
+              <div style="font-size:1.5rem;font-weight:700;font-family:var(--font-mono);color:var(--critical);">🚨</div>
+              <div style="font-size:0.72rem;color:var(--text-muted);margin-top:4px;">Crítico</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/client.js"></script>
+</body>
+</html>
